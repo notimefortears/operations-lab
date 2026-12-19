@@ -1,6 +1,6 @@
 # Operations Lab
 
-Five small applications built with AI assistance. All fixtures are fictional. Each directory runs independently without installing packages.
+Five small applications for data validation, inspection and scheduling. All fixtures are fictional. Each directory runs independently without installing packages.
 
 | Project | Try this |
 |---|---|
