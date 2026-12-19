@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>service-finder</title>
+<style>
+body{background:#edf3f4;color:#142c40;font:17px/1.5 system-ui;margin:6vw auto;width:min(90%,820px)}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1}small{letter-spacing:.13em;color:#14655e;font-weight:700}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+article,input,button{background:white;border:1px solid #afc4ce;padding:16px;border-radius:10px;font:inherit}
+input{max-width:100%;box-sizing:border-box}label{display:inline-block;margin:0 12px 10px 0}
+progress,input[type=range]{display:block;width:100%;accent-color:teal;margin:12px 0}
+.warn{border-color:#b34016;background:#ffeddf}button,summary{cursor:pointer;color:#115e59}button{margin-top:18px}
+</style>
+<main lang="de"><small>DEMO / MUSTERSTADT</small><h1>Was möchten Sie erledigen?</h1>
+<label>Leistung suchen <input type="search" placeholder="z. B. Umzug"></label>
+<label><input type="checkbox"> Nur online</label>
+<p role="status"></p><section></section><button>Suche zurücksetzen</button></main>
+<script type="module">
+import {search} from "./model.mjs";
+const data=[
+  {title:"Wohnsitz anmelden",tags:"Umzug Adresse Bürgerbüro",online:true,step:"Neue Adresse eingeben"},
+  {title:"Fundstück abgeben",tags:"Fundsache Schlüssel",online:false,step:"Fundbüro besuchen"},
+  {title:"Bibliotheksausweis",tags:"Bücher lesen",online:true,step:"Bibliothek auswählen"},
+  {title:"Parkausweis beantragen",tags:"Auto Umzug Straße",online:false,step:"Termin im Bürgerbüro wählen"}
+];
+const [query,online]=document.querySelectorAll("input");
+function render(){
+  const results=search(data,query.value,online.checked);
+  document.querySelector("p").textContent=results.length ? results.length+" Treffer" : "Keine Treffer. Versuchen Sie einen kürzeren Suchbegriff.";
+  document.querySelector("section").innerHTML=results.map(s=>
+    `<article><small>${s.online?"ONLINE":"VOR ORT"}</small><h2>${s.title}</h2><details><summary>Erster Schritt</summary>${s.step}</details></article>`).join("");
+}
+query.oninput=online.onchange=render;
+document.querySelector("button").onclick=()=>{query.value="";online.checked=false;render();query.focus()};
+render();
+</script>
+
+</html>
